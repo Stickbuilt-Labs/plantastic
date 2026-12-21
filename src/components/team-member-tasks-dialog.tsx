@@ -44,7 +44,7 @@ export default function TeamMemberTasksDialog({ member, tasks, allTasks, onDelet
   return (
     <div className="flex flex-col h-full w-full">
       <div className="flex flex-row items-center justify-between pb-4">
-        <h2 className="text-2xl font-bold tracking-tight">{member.name}'s Tasks</h2>
+        <h2 className="text-2xl font-bold tracking-tight">{member.name}&apos;s Tasks</h2>
         <Button variant="destructive" size="icon" onClick={onDelete}>
             <Trash2 className="h-4 w-4" />
         </Button>

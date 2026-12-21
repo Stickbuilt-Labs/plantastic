@@ -147,8 +147,8 @@ export default function TimelineView({ tasks, setTasks, project, teamMembers, se
             let childEnd = child.end;
             if (child.type === 'category') {
                 const { start, end } = getCategoryDates(child.id);
-                childStart = start;
-                childEnd = end;
+                childStart = start ?? undefined;
+                childEnd = end ?? undefined;
             }
 
             if (childStart) {
@@ -295,7 +295,7 @@ export default function TimelineView({ tasks, setTasks, project, teamMembers, se
     return differenceInDays(startOfDay(d), startOfDay(timeline[0])) * pxPerDay;
   }, [timeline, pxPerDay]);
 
-  const xToDayDelta = (xPx: number) => Math.round(xPx / pxPerDay);
+  const xToDayDelta = useCallback((xPx: number) => Math.round(xPx / pxPerDay), [pxPerDay]);
 
   const successorsById = useMemo(() => {
     const m = new Map<string, string[]>();
@@ -308,13 +308,13 @@ export default function TimelineView({ tasks, setTasks, project, teamMembers, se
     return m;
   }, [tasks]);
 
-  const minStartAllowed = (task: Task) => {
+  const minStartAllowed = useCallback((task: Task) => {
     if (!task.dependencies || task.dependencies.length === 0) return null;
     const latestPredEnd = new Date(Math.max(...task.dependencies
       .map(id => tasks.find(t => t.id === id))
       .filter((t): t is Task => !!t && !!(t.end || t.start))!.map(t => startOfDay((t as Task).end || (t as Task).start!).getTime())));
     return addDays(startOfDay(latestPredEnd), 1);
-  };
+  }, [tasks]);
     
   const onBarPointerDown = (e: React.PointerEvent<HTMLDivElement>, task: Task, currentLeftPx: number) => {
     if(task.type === 'category' || task.id === 'placeholder') return;
@@ -521,7 +521,7 @@ export default function TimelineView({ tasks, setTasks, project, teamMembers, se
       }
     }
     return m;
-  }, [dragging, resizeState.id, resizeState.edge, dragState.previewDeltaPx, tasks, taskPositions, pxPerDay, successorsById, minStartAllowed]);
+  }, [dragging, resizeState.id, resizeState.edge, dragState.id, xToDayDelta, dragState.previewDeltaPx, tasks, taskPositions, pxPerDay, successorsById, minStartAllowed]);
   
   const getVisualPos = (id: string) => {
     const p = taskPositions.get(id);
