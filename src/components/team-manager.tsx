@@ -16,9 +16,11 @@ interface TeamManagerProps {
     teamMembers: TeamMember[];
     setTeamMembers: (teamMembers: TeamMember[]) => void;
     tasks: Task[];
+    onTaskUpdate: (task: Task) => void;
+    onTaskClick: (task: Task) => void;
 }
 
-export default function TeamManager({ teamMembers, setTeamMembers, tasks }: TeamManagerProps) {
+export default function TeamManager({ teamMembers, setTeamMembers, tasks, onTaskUpdate, onTaskClick }: TeamManagerProps) {
   const [newMemberName, setNewMemberName] = useState('');
   const [editingMemberId, setEditingMemberId] = useState<string | null>(null);
   const [editingName, setEditingName] = useState('');
@@ -163,7 +165,16 @@ export default function TeamManager({ teamMembers, setTeamMembers, tasks }: Team
         <Dialog open={isTaskDialogOpen} onOpenChange={setTaskDialogOpen}>
             <DialogContent className="max-w-4xl">
                 <TeamMemberTasksDialog 
-                    member={selectedMember} 
+                    member={selectedMember}
+                    teamMembers={teamMembers}
+                    allTasks={tasks}
+                    onTaskUpdate={onTaskUpdate}
+                    onTaskClick={onTaskClick}
+                    onDelete={(event) => {
+                      handleDeleteMember(event, selectedMember.id);
+                      setTaskDialogOpen(false);
+                      setSelectedMember(null);
+                    }} 
                     tasks={tasks.filter(t => t.assigneeId === selectedMember.id)}
                 />
             </DialogContent>

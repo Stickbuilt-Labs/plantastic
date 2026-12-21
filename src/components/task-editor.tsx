@@ -120,6 +120,7 @@ export default function TaskEditor({ tasks, selectedTask, onUpsert, onDelete, te
   const onSubmit = (data: TaskFormValues) => {
     const taskData = {
       ...data,
+      dependencies: data.dependencies ?? [],
       type: 'task' as const,
     };
     if (selectedTask) {

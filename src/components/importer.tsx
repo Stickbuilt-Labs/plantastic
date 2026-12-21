@@ -121,6 +121,7 @@ export default function Importer({ onImport, onClose }: ImporterProps) {
     // Convert string dates to Date objects
     const newTasks: Task[] = extractedData.tasks.map(t => ({
         ...t,
+        type: 'task',
         start: new Date(t.startDate),
         end: new Date(t.endDate),
         color: '#3b82f6' // default color for imported tasks

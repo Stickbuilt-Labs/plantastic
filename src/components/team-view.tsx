@@ -59,7 +59,7 @@ export default function TeamView({ teamMembers, setTeamMembers, tasks, onTaskUpd
     setEditingName(member.name);
   }
 
-  const handleSaveEdit = (e: React.MouseEvent | React.FocusEvent, memberId: string) => {
+  const handleSaveEdit = (e: React.SyntheticEvent, memberId: string) => {
     e.stopPropagation();
     if (editingName.trim() === '') {
         setEditingMemberId(null);
@@ -130,7 +130,7 @@ export default function TeamView({ teamMembers, setTeamMembers, tasks, onTaskUpd
             </div>
             {filteredTeamMembers.length === 0 && searchTerm.trim() !== '' && (
               <Button type="button" onClick={handleAddMember} size="sm" className="w-full mt-2">
-                  <UserPlus className="h-4 w-4 mr-2" /> Add "{searchTerm}"
+                  <UserPlus className="h-4 w-4 mr-2" /> Add &quot;{searchTerm}&quot;
               </Button>
             )}
         </div>
